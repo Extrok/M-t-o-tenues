@@ -340,6 +340,49 @@
   }
 }
 
+
+    /* ===== Ajouts : ressenti, explications, alerte parapluie, hors-ligne, notification matin, collection de parfums ===== */
+    .hero .feels { margin: 10px 0 0; color: #c8d7f4; font-size: 12px; }
+    .feels-line { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+    .why-text { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .day-card[data-date] { cursor: pointer; }
+    .day-card[data-date]:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .day-card[aria-expanded="true"] { border-color: #91a8f8; box-shadow: 0 0 0 2px #7b95f51b, 0 8px 20px #263a6007; }
+    #hourly-why { margin-top: 6px; }
+    .umbrella-alert { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 13px 15px; border-radius: 16px; border: 1px solid #c3d8fb; background: #e4efff; color: #24477a; font-size: 13px; line-height: 1.45; }
+    .umbrella-alert[hidden] { display: none; }
+    .umbrella-alert .umbrella-icon { font-size: 26px; line-height: 1; }
+    .umbrella-alert strong { display: block; font-size: 14px; }
+    :root[data-theme="dark"] .umbrella-alert { background: #172a4a; border-color: #2a4573; color: #d6e5ff; }
+    .offline-banner { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff2d9; color: #76531e; font-size: 13px; line-height: 1.45; }
+    .offline-banner[hidden] { display: none; }
+    :root[data-theme="dark"] .offline-banner { background: #3a2f1a; color: #f3dcae; }
+    .taste-button { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 800; }
+    .taste-button[aria-pressed="true"] { background: #dff5e6; border-color: #8fd3a5; color: #1d6b3a; }
+    #perfume-dislike[aria-pressed="true"] { background: #ffe5e5; border-color: #f0a5a5; color: #9c2f2f; }
+    .taste-button:disabled { opacity: .5; cursor: not-allowed; }
+    .collection-panel { margin-top: 12px; padding: 17px; border-radius: 22px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); }
+    .collection-panel[hidden] { display: none; }
+    .collection-panel h3 { margin: 0 0 5px; font-size: 16px; letter-spacing: -.3px; }
+    .collection-panel .intro { margin: 0 0 13px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .collection-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+    .collection-item { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); font-size: 13px; }
+    .collection-item label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; cursor: pointer; }
+    .collection-item .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .collection-item .name small { margin-left: 4px; }
+    .collection-item input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 18px; }
+    .collection-item .mini { border: 1px solid transparent; border-radius: 8px; padding: 2px 5px; background: transparent; font-size: 16px; line-height: 1.2; opacity: .45; }
+    .collection-item .mini[aria-pressed="true"] { opacity: 1; background: var(--white); border-color: var(--line); }
+    .collection-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .collection-add input[type="text"], .collection-add select { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; }
+    .collection-add input[type="text"] { flex: 1 1 180px; min-width: 0; }
+    .collection-footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .settings-card { margin-top: 16px; padding: 15px 17px; display: flex; gap: 13px; align-items: center; justify-content: space-between; border-radius: 20px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); }
+    .settings-copy { min-width: 0; }
+    .settings-copy h3 { margin: 0 0 4px; font-size: 14px; font-weight: 850; }
+    .settings-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .settings-button { border: 0; border-radius: 12px; padding: 10px 14px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .settings-button:disabled { opacity: .5; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -365,6 +408,11 @@
       <button class="icon-button" id="geo-button" type="button" title="Utiliser ma position" aria-label="Utiliser ma position">⌖</button>
     </form>
     <div class="state-message" id="state-message" role="status" aria-live="polite"></div>
+    <div class="offline-banner" id="offline-banner" role="status" aria-live="polite" hidden></div>
+    <div class="umbrella-alert" id="umbrella-alert" role="status" aria-live="polite" hidden>
+      <div class="umbrella-icon" aria-hidden="true">☂️</div>
+      <div><strong>Prends un parapluie</strong><span id="umbrella-text"></span></div>
+    </div>
 
     <section class="hero" aria-labelledby="hero-city">
       <div class="hero-main">
@@ -372,6 +420,7 @@
         <h2 id="hero-city">Alger, Algérie</h2>
         <p class="description" id="hero-condition">Chargement de la météo…</p>
         <div class="temps"><span class="temp-big" id="hero-max">—°</span><span class="temp-range" id="hero-range">Min —°</span></div>
+        <p class="feels" id="hero-feels"></p>
       </div>
       <div class="hero-side"><div class="hero-weather-icon" id="hero-icon" aria-hidden="true">🌤️</div><div class="precip">☂ Pluie <strong id="hero-rain">—%</strong></div></div>
     </section>
@@ -383,7 +432,7 @@
       </div>
       <article class="outfit-card" id="today-outfit">
         <div class="outfit-icon" id="outfit-icon" aria-hidden="true">🧥</div>
-        <div class="outfit-copy"><div class="label">La tenue idéale</div><h3 id="outfit-title">Demi-saison</h3><p id="outfit-description">Chargement du conseil vestimentaire…</p></div>
+        <div class="outfit-copy"><div class="label">La tenue idéale</div><h3 id="outfit-title">Demi-saison</h3><p id="outfit-description">Chargement du conseil vestimentaire…</p><div class="why-text" id="outfit-why"></div></div>
         <div class="outfit-tag" id="outfit-tag">CONSEIL DU JOUR</div>
       </article>
     </section>
@@ -394,8 +443,28 @@
       </div>
       <article class="perfume-card" id="today-perfume">
         <div class="perfume-icon" aria-hidden="true">🧴</div>
-        <div class="perfume-copy"><div class="label">Parfum du jour uniquement</div><h3 id="perfume-title">Choix en cours…</h3><p id="perfume-description">l'IA choisira un parfum selon la température et les conditions d'aujourd'hui.</p><span class="perfume-note" id="perfume-note">CONSEIL DU JOUR</span><div class="perfume-actions"><button class="skip-perfume" id="skip-perfume" type="button">↻ Autre suggestion</button><span class="perfume-count" id="perfume-count" aria-live="polite">Suggestion 1</span></div></div>
+        <div class="perfume-copy"><div class="label">Parfum du jour uniquement</div><h3 id="perfume-title">Choix en cours…</h3><p id="perfume-description">l'IA choisira un parfum selon la température et les conditions d'aujourd'hui.</p><span class="perfume-note" id="perfume-note">CONSEIL DU JOUR</span><div class="why-text" id="perfume-why"></div><div class="perfume-actions"><button class="skip-perfume" id="skip-perfume" type="button">↻ Autre suggestion</button><span class="perfume-count" id="perfume-count" aria-live="polite">Suggestion 1</span></div><div class="perfume-actions"><button class="taste-button" id="perfume-like" type="button" aria-pressed="false">👍 J’aime</button><button class="taste-button" id="perfume-dislike" type="button" aria-pressed="false">👎 J’aime pas</button><button class="taste-button" id="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-panel">📚 Ma collection</button></div></div>
       </article>
+      <div class="collection-panel" id="collection-panel" hidden>
+        <h3>Ma collection de parfums</h3>
+        <p class="intro">Coche les parfums que tu possèdes : les suggestions viendront alors uniquement de ta collection, choisies selon la météo. Si rien n’est coché, la liste générale est utilisée. Tes 👍 et 👎 affinent aussi les suggestions.</p>
+        <div class="collection-list" id="collection-list"></div>
+        <form class="collection-add" id="collection-add-form">
+          <input type="text" id="collection-add-name" maxlength="60" placeholder="Ajouter un autre parfum…" autocomplete="off" aria-label="Nom du parfum à ajouter">
+          <select id="collection-add-temp" aria-label="Températures adaptées à ce parfum">
+            <option value="hot">☀️ Pour les jours chauds</option>
+            <option value="mild">🌤️ Pour les jours doux</option>
+            <option value="cold">❄️ Pour les jours froids</option>
+            <option value="all" selected>🔁 Toutes températures</option>
+          </select>
+          <button class="settings-button" type="submit">Ajouter</button>
+        </form>
+        <div class="why-text" id="collection-status" role="status" aria-live="polite"></div>
+        <div class="collection-footer">
+          <button class="taste-button" id="collection-reset-taste" type="button">Réinitialiser mes j’aime / j’aime pas</button>
+          <button class="taste-button" id="collection-clear" type="button">Vider ma collection</button>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="week-heading">
@@ -407,7 +476,7 @@
       </div>
       <section class="hourly-section" id="hourly-panel" hidden aria-labelledby="hourly-heading">
         <div class="section-heading">
-          <div><h2 id="hourly-heading">Météo d'aujourd'hui par heure</h2><p>suis la temperature au cours de la journée</p></div>
+          <div><h2 id="hourly-heading">Météo d'aujourd'hui par heure</h2><p>suis la temperature au cours de la journée</p><div class="why-text" id="hourly-why"></div></div>
         </div>
         <div id="hourly-grid" class="hourly-grid"></div>
         <p id="hourly-message" class="state-message visible" role="status" aria-live="polite"></p>
@@ -418,6 +487,11 @@
       <div class="tips-icon" aria-hidden="true">💡</div>
       <div><h3>Le petit conseil météo</h3><p>Les prévisions arrivent…</p></div>
     </aside>
+
+    <section class="settings-card" aria-labelledby="notif-heading">
+      <div class="settings-copy"><h3 id="notif-heading">🔔 Notification du matin</h3><p id="notif-status">Reçois la météo, la tenue du jour et l’alerte parapluie chaque matin.</p></div>
+      <button class="settings-button" id="notif-toggle" type="button">Activer</button>
+    </section>
 
     
 <section class="ai-section" aria-labelledby="ai-heading">
@@ -481,6 +555,15 @@
         outfitTag: $('outfit-tag'), weekGrid: $('week-grid'), tip: $('weather-tip'),
         themeToggle: $('theme-toggle'), installButton: $('install-button'), skipPerfume: $('skip-perfume'), perfumeCount: $('perfume-count'), perfumeTitle: $('perfume-title'), perfumeDescription: $('perfume-description'), perfumeNote: $('perfume-note')
       };
+      // Références ajoutées (ressenti, explications, parapluie, hors-ligne, notification, collection)
+      const ext = {
+        heroFeels: $('hero-feels'), outfitWhy: $('outfit-why'), perfumeWhy: $('perfume-why'), hourlyWhy: $('hourly-why'),
+        umbrella: $('umbrella-alert'), umbrellaText: $('umbrella-text'), offlineBanner: $('offline-banner'),
+        like: $('perfume-like'), dislike: $('perfume-dislike'), collectionToggle: $('collection-toggle'), collectionPanel: $('collection-panel'),
+        collectionList: $('collection-list'), collectionForm: $('collection-add-form'), collectionName: $('collection-add-name'),
+        collectionTemp: $('collection-add-temp'), collectionStatus: $('collection-status'), collectionClear: $('collection-clear'),
+        collectionResetTaste: $('collection-reset-taste'), notifToggle: $('notif-toggle'), notifStatus: $('notif-status')
+      };
 
       const weatherTypes = {
         0: ['Ensoleillé', '☀️'], 1: ['Plutôt dégagé', '🌤️'], 2: ['Éclaircies et nuages', '⛅'], 3: ['Ciel couvert', '☁️'],
@@ -505,7 +588,7 @@
         if (min <= 12 || max < 24) return { ...outfitInfo.mid, key: 'mid' };
         return { ...outfitInfo.short, key: 'short' };
       }
-      function perfumeSuggestions(max, min, code, rain, wind) {
+      const perfumeLists = (() => {
         // Mes parfums, et la plupart connu classés selon la météo d'aujourd'hui.
         const cold = [
           { title: 'Stronger With You Absolutely', text: 'Rhum, vanille et châtaigne : riche et chaleureux par temps froid.', note: 'GOURMAND · AMBRÉ' },
@@ -542,11 +625,45 @@
           { title: 'Terre d’Hermès', text: 'Une fraîcheur boisée et sèche, adaptée aux journées pluvieuses.', note: 'BOISÉ · MINÉRAL' },
           { title: 'Chanel Allure Homme Sport Eau Extrême', text: 'Frais et élégant ; quelques vaporisations suffisent.', note: 'SPORTIF · ÉLÉGANT' }
         ];
-        if (code >= 95 || rain >= 65) return [...wet, ...mild];
-        if (min <= 7 || max <= 15) return cold;
-        if (max >= 28) return hot;
-        if (max >= 22) return mild;
-        return [...mild, ...cold.slice(0, 5)];
+        return { cold, hot, mild, wet };
+      })();
+
+      // Catalogue (tous les parfums connus, sans doublon) pour « Ma collection »
+      const perfumeCatalog = (() => {
+        const map = new Map();
+        ['cold', 'hot', 'mild', 'wet'].forEach((key) => perfumeLists[key].forEach((p) => {
+          if (!map.has(p.title)) map.set(p.title, { title: p.title, note: p.note, groups: new Set() });
+          if (key !== 'wet') map.get(p.title).groups.add(key);
+        }));
+        return [...map.values()];
+      })();
+      const perfumeCatalogTitles = new Set(perfumeCatalog.map((p) => p.title));
+      function tokensOf(note) { return String(note || '').split('·').map((s) => s.trim().toLowerCase()).filter(Boolean); }
+      const perfumeNoteTokens = new Map(perfumeCatalog.map((p) => [p.title, tokensOf(p.note)]));
+      function uniqueByTitle(list) {
+        const seen = new Set();
+        return list.filter((p) => { if (seen.has(p.title)) return false; seen.add(p.title); return true; });
+      }
+
+      // Palier de température du jour : hot (≥ 28°), mild (22–27°), cool (16–21° et nuits > 7°), cold (≤ 15° ou matin ≤ 7° sans après-midi doux)
+      function perfumeTier(max, min) {
+        if (max >= 28) return 'hot';
+        if (max >= 22) return 'mild';
+        if (max <= 15 || min <= 7) return 'cold';
+        return 'cool';
+      }
+      function perfumeSuggestions(max, min, code, rain, wind) {
+        const { cold, hot, mild, wet } = perfumeLists;
+        const tier = perfumeTier(max, min);
+        const rainy = code >= 95 || rain >= 65;
+        let list;
+        if (tier === 'hot') list = hot;
+        else if (tier === 'mild') list = mild;
+        else if (tier === 'cool') list = [...mild, ...cold.slice(0, 5)];
+        else list = cold;
+        // La pluie met les senteurs fraîches en avant, sauf quand il fait froid (on garde alors les parfums chauds).
+        if (rainy && tier !== 'cold') list = [...wet, ...list];
+        return uniqueByTitle(list);
       }
       function dressAdvice(outfit, probability, code, wind) {
         let base = outfit.text;
@@ -588,8 +705,10 @@
         else if (!ui.message.classList.contains('error')) clearMessage();
       }
       async function fetchJson(url) {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('La météo est momentanément indisponible. Réessaie dans un instant.');
+        let response;
+        try { response = await fetch(url); }
+        catch (_) { const offline = new Error('Connexion Internet indisponible.'); offline.isNetworkError = true; throw offline; }
+        if (!response.ok) { const down = new Error('La météo est momentanément indisponible. Réessaie dans un instant.'); down.isNetworkError = true; throw down; }
         return response.json();
       }
       async function findCity(query) {
@@ -602,7 +721,7 @@
       async function getForecast(place) {
         const params = new URLSearchParams({
           latitude: String(place.latitude), longitude: String(place.longitude),
-          daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max',
+          daily: 'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max',
           timezone: 'auto', forecast_days: '7', temperature_unit: 'celsius', wind_speed_unit: 'kmh'
         });
         const data = await fetchJson('https://api.open-meteo.com/v1/forecast?' + params);
@@ -610,26 +729,158 @@
         return data.daily;
       }
 
-      async function getHourlyForecast(place) {
+      let hourlyCache = null;
+      function placeKey(place) { return Number(place.latitude).toFixed(3) + ',' + Number(place.longitude).toFixed(3); }
+      async function getHourlyForecast(place, force = false) {
+        const key = placeKey(place);
+        if (!force && hourlyCache && hourlyCache.key === key) return hourlyCache.data;
         const params = new URLSearchParams({
           latitude: String(place.latitude),
           longitude: String(place.longitude),
           hourly: 'temperature_2m,apparent_temperature,weather_code,precipitation_probability,wind_speed_10m',
           timezone: 'auto',
-          forecast_days: '1',
+          forecast_days: '7',
           temperature_unit: 'celsius',
           wind_speed_unit: 'kmh'
         });
-        const data = await fetchJson('https://api.open-meteo.com/v1/forecast?' + params);
-        if (!data.hourly || !Array.isArray(data.hourly.time)) {
-          throw new Error('Les prévisions horaires sont indisponibles.');
+        try {
+          const data = await fetchJson('https://api.open-meteo.com/v1/forecast?' + params);
+          if (!data.hourly || !Array.isArray(data.hourly.time)) {
+            throw new Error('Les prévisions horaires sont indisponibles.');
+          }
+          data.hourly.utc_offset_seconds = typeof data.utc_offset_seconds === 'number' ? data.utc_offset_seconds : null;
+          hourlyCache = { key, data: data.hourly };
+          saveHourlySnapshot(key, data.hourly);
+          return data.hourly;
+        } catch (error) {
+          if (error && error.isNetworkError) {
+            const saved = store.get(OFFLINE_KEY, null);
+            if (saved && saved.hourly && saved.hourlyKey === key) { hourlyCache = { key, data: saved.hourly }; return saved.hourly; }
+          }
+          throw error;
         }
-        return data.hourly;
       }
       let todayPerfumeOptions = [];
       let perfumeIndex = 0;
+      let perfumeContext = null;
+      let perfumeWhyBase = '';
+      let perfumeEmptyReason = '';
+      let currentPlace = null;
+      let currentForecastDate = null;
+      let currentDays = [];
+      let openHourlyDate = null;
+      let renderToken = 0;
+      let offlineMode = false;
+      let lastFromGps = false;
+      let lastSummary = null;
+      let lastUmbrella = '';
+      let lastToday = null;
+
+      // ---------- Petits outils ----------
+      const store = {
+        get(key, fallback) { try { const raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); } catch (_) { return fallback; } },
+        set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } }
+      };
+      const K = { owned: 'meteo-tenue-collection', custom: 'meteo-tenue-custom-perfumes', likes: 'meteo-tenue-likes', dislikes: 'meteo-tenue-dislikes', notif: 'meteo-tenue-notif', notifLast: 'meteo-tenue-notif-last' };
+      const OFFLINE_KEY = 'meteo-tenue-offline';
+      const deg = (v) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : Math.round(Number(v)) + '°';
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function localDateString(date = new Date()) { return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`; }
+      function shiftDate(dateString, days) { const d = new Date(dateString + 'T12:00:00'); d.setDate(d.getDate() + days); return localDateString(d); }
+      function readList(key) { const v = store.get(key, []); return Array.isArray(v) ? v : []; }
+
+      // ---------- Ma collection + j'aime / j'aime pas ----------
+      function getOwned() { return new Set(readList(K.owned).filter((t) => perfumeCatalogTitles.has(t))); }
+      function getCustomPerfumes() { return readList(K.custom).filter((c) => c && typeof c.title === 'string' && c.title.trim()); }
+      function getTaste() { return { likes: new Set(readList(K.likes)), dislikes: new Set(readList(K.dislikes)) }; }
+      function customFits(temp, tier) {
+        if (temp === 'hot') return tier === 'hot' || tier === 'mild';
+        if (temp === 'mild') return tier === 'mild' || tier === 'cool';
+        if (temp === 'cold') return tier === 'cold' || tier === 'cool';
+        return true;
+      }
+      const customTexts = {
+        hot: 'Dans ta collection : choisi pour les journées chaudes.',
+        mild: 'Dans ta collection : choisi pour les journées douces.',
+        cold: 'Dans ta collection : choisi pour les journées froides.',
+        all: 'Dans ta collection : adapté à toutes les températures.'
+      };
+      const offSeasonText = 'Pas vraiment adapté à la météo d’aujourd’hui : à utiliser si c’est ton seul choix, avec modération.';
+      function tokenCounts(titles) {
+        const map = new Map();
+        titles.forEach((title) => (perfumeNoteTokens.get(title) || []).forEach((t) => map.set(t, (map.get(t) || 0) + 1)));
+        return map;
+      }
+      function buildPerfumeOptions(ctx) {
+        const tier = perfumeTier(ctx.max, ctx.min);
+        const rainy = ctx.code >= 95 || ctx.rain >= 65;
+        const generic = perfumeSuggestions(ctx.max, ctx.min, ctx.code, ctx.rain, ctx.wind);
+        const owned = getOwned();
+        const customs = getCustomPerfumes();
+        const taste = getTaste();
+        let list = generic;
+        let source = 'generic';
+        if (owned.size > 0 || customs.length > 0) {
+          source = 'collection';
+          list = [
+            ...generic.filter((p) => owned.has(p.title)),
+            ...customs.filter((c) => customFits(c.temp, tier)).map((c) => ({ title: c.title, text: customTexts[c.temp] || customTexts.all, note: 'MA COLLECTION' }))
+          ];
+          if (!list.length) {
+            source = 'offseason';
+            list = [
+              ...perfumeCatalog.filter((p) => owned.has(p.title)).map((p) => ({ title: p.title, text: offSeasonText, note: 'HORS SAISON' })),
+              ...customs.map((c) => ({ title: c.title, text: offSeasonText, note: 'HORS SAISON' }))
+            ];
+          }
+        }
+        const before = list.length;
+        list = uniqueByTitle(list).filter((p) => !taste.dislikes.has(p.title));
+        const allDisliked = before > 0 && list.length === 0;
+        const hasTaste = taste.likes.size + taste.dislikes.size > 0;
+        if (hasTaste) {
+          const likedTokens = tokenCounts(taste.likes);
+          const dislikedTokens = tokenCounts(taste.dislikes);
+          const score = (p) => (taste.likes.has(p.title) ? 100 : 0) + (perfumeNoteTokens.get(p.title) || []).reduce((s, t) => s + (likedTokens.get(t) || 0) - (dislikedTokens.get(t) || 0), 0);
+          list = list.map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).map((x) => x.p);
+        }
+        return { list, tier, rainy, source, allDisliked, hasTaste };
+      }
+      function perfumeWhy(ctx, info) {
+        const max = Math.round(ctx.max), min = Math.round(ctx.min);
+        let text;
+        if (info.tier === 'hot') text = `Il fait chaud (${max}° max) : on privilégie les senteurs fraîches et légères.`;
+        else if (info.tier === 'mild') text = `Journée douce (${min}° à ${max}°) : des senteurs polyvalentes conviennent bien.`;
+        else if (info.tier === 'cool') text = `Il fait frais (${min}° à ${max}°) : un mélange de senteurs polyvalentes et plus chaleureuses.`;
+        else text = `Il fait froid (${min}° à ${max}°) : on privilégie les senteurs chaudes, vanillées ou ambrées.`;
+        if (info.rainy && info.tier !== 'cold') text += ' Temps humide : les senteurs fraîches et propres passent en premier.';
+        if (info.source === 'collection') text += ' Choisi dans ta collection.';
+        if (info.source === 'offseason') text += ' Aucun parfum de ta collection ne correspond vraiment à cette météo.';
+        if (info.hasTaste) text += ' Tes « j’aime » et « j’aime pas » sont pris en compte.';
+        return text;
+      }
+      function updateTasteButtons(perfume) {
+        const taste = getTaste();
+        ext.like.setAttribute('aria-pressed', String(!!perfume && taste.likes.has(perfume.title)));
+        ext.dislike.setAttribute('aria-pressed', String(!!perfume && taste.dislikes.has(perfume.title)));
+        ext.like.disabled = !perfume;
+        ext.dislike.disabled = !perfume;
+      }
       function showPerfume(index) {
-        if (!todayPerfumeOptions.length) return;
+        if (!perfumeContext) return;
+        if (!todayPerfumeOptions.length) {
+          perfumeIndex = 0;
+          ui.perfumeTitle.textContent = 'Aucune suggestion';
+          ui.perfumeDescription.textContent = perfumeEmptyReason || 'Aucun parfum ne correspond pour le moment.';
+          ui.perfumeNote.textContent = 'À RÉGLER';
+          ui.perfumeCount.textContent = '';
+          ext.perfumeWhy.textContent = perfumeWhyBase;
+          updateTasteButtons(null);
+          return;
+        }
         perfumeIndex = (index + todayPerfumeOptions.length) % todayPerfumeOptions.length;
         const perfume = todayPerfumeOptions[perfumeIndex];
         ui.perfumeTitle.textContent = perfume.title;
@@ -637,9 +888,255 @@
         ui.perfumeNote.textContent = perfume.note;
         ui.perfumeCount.textContent = `Suggestion ${perfumeIndex + 1} sur ${todayPerfumeOptions.length}`;
         ui.skipPerfume.textContent = perfumeIndex === todayPerfumeOptions.length - 1 ? '↻ Revoir les suggestions' : '↻ Autre suggestion';
+        ext.perfumeWhy.textContent = perfumeWhyBase;
+        updateTasteButtons(perfume);
       }
-      let currentPlace = null;
-      let currentForecastDate = null;
+      function refreshPerfume(keepTitle, fallbackIndex = 0) {
+        if (!perfumeContext) return;
+        const info = buildPerfumeOptions(perfumeContext);
+        todayPerfumeOptions = info.list;
+        perfumeWhyBase = perfumeWhy(perfumeContext, info);
+        perfumeEmptyReason = info.allDisliked ? 'Tous les parfums adaptés à la météo du jour sont marqués « j’aime pas ». Retire un 👎 dans « Ma collection » pour les revoir.' : '';
+        let index = keepTitle ? todayPerfumeOptions.findIndex((p) => p.title === keepTitle) : -1;
+        if (index === -1) index = fallbackIndex < todayPerfumeOptions.length ? fallbackIndex : 0;
+        showPerfume(index);
+      }
+      function currentPerfumeTitle() { const p = todayPerfumeOptions[perfumeIndex]; return p ? p.title : null; }
+      function applyTaste(title, kind) {
+        const taste = getTaste();
+        const wasIndex = perfumeIndex;
+        const current = currentPerfumeTitle();
+        if (kind === 'like') {
+          if (taste.likes.has(title)) taste.likes.delete(title); else { taste.likes.add(title); taste.dislikes.delete(title); }
+        } else {
+          if (taste.dislikes.has(title)) taste.dislikes.delete(title); else { taste.dislikes.add(title); taste.likes.delete(title); }
+        }
+        store.set(K.likes, [...taste.likes]);
+        store.set(K.dislikes, [...taste.dislikes]);
+        refreshPerfume(current, wasIndex);
+        renderCollectionList();
+      }
+      function updateCollectionButton() {
+        const n = getOwned().size + getCustomPerfumes().length;
+        ext.collectionToggle.textContent = '📚 Ma collection' + (n ? ` (${n})` : '');
+      }
+      function afterCollectionChange() {
+        refreshPerfume(currentPerfumeTitle(), 0);
+        renderCollectionList();
+        updateCollectionButton();
+      }
+      function setCollectionStatus(message) { ext.collectionStatus.textContent = message || ''; }
+      function renderCollectionList() {
+        const owned = getOwned();
+        const taste = getTaste();
+        const customs = getCustomPerfumes();
+        const groupIcons = { cold: '❄️', mild: '🌤️', hot: '☀️' };
+        const tempIcons = { hot: '☀️', mild: '🌤️', cold: '❄️', all: '🔁' };
+        const tasteButtons = (title) => `<button type="button" class="mini" data-like="${escapeHtml(title)}" aria-pressed="${taste.likes.has(title)}" aria-label="J’aime : ${escapeHtml(title)}" title="J’aime">👍</button><button type="button" class="mini" data-dislike="${escapeHtml(title)}" aria-pressed="${taste.dislikes.has(title)}" aria-label="J’aime pas : ${escapeHtml(title)}" title="J’aime pas">👎</button>`;
+        const catalogRows = perfumeCatalog.map((p) => `<div class="collection-item"><label><input type="checkbox" data-own="${escapeHtml(p.title)}"${owned.has(p.title) ? ' checked' : ''}><span class="name">${escapeHtml(p.title)}<small aria-hidden="true">${[...p.groups].map((g) => groupIcons[g]).join(' ')}</small></span></label>${tasteButtons(p.title)}</div>`).join('');
+        const customRows = customs.map((c) => `<div class="collection-item"><span class="name">${escapeHtml(c.title)}<small aria-hidden="true">${tempIcons[c.temp] || '🔁'}</small></span>${tasteButtons(c.title)}<button type="button" class="mini" data-remove="${escapeHtml(c.title)}" aria-label="Retirer ${escapeHtml(c.title)} de ma collection" title="Retirer">✕</button></div>`).join('');
+        ext.collectionList.innerHTML = catalogRows + customRows;
+      }
+      function addCustomPerfume(rawName, temp) {
+        const title = String(rawName || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+        if (title.length < 2) { setCollectionStatus('Écris le nom du parfum à ajouter.'); return false; }
+        const lower = title.toLowerCase();
+        const known = perfumeCatalog.find((p) => p.title.toLowerCase() === lower);
+        if (known) {
+          const owned = getOwned();
+          owned.add(known.title);
+          store.set(K.owned, [...owned]);
+          setCollectionStatus(`« ${known.title} » est déjà dans la liste : je l’ai coché pour toi.`);
+          afterCollectionChange();
+          return true;
+        }
+        const customs = getCustomPerfumes();
+        if (customs.some((c) => c.title.toLowerCase() === lower)) { setCollectionStatus('Ce parfum est déjà dans ta collection.'); return false; }
+        customs.push({ title, temp: ['hot', 'mild', 'cold', 'all'].includes(temp) ? temp : 'all' });
+        store.set(K.custom, customs);
+        setCollectionStatus(`« ${title} » ajouté à ta collection.`);
+        afterCollectionChange();
+        return true;
+      }
+
+      // ---------- Explication de la tenue ----------
+      function outfitReason(outfit, day) {
+        const fMax = Math.round(day.apparent_temperature_max);
+        const fMin = Math.round(day.apparent_temperature_min);
+        const range = fMin === fMax ? `${fMax}°` : `entre ${fMin}° et ${fMax}°`;
+        const base = {
+          down: 'il fera très froid, surtout le matin et le soir',
+          warm: 'il fera frais une bonne partie de la journée',
+          mid: 'ni vraiment chaud ni froid : des couches faciles à retirer s’adaptent le mieux',
+          short: 'il fera assez chaud pour des vêtements courts'
+        }[outfit.key];
+        let text = `Pourquoi ? Ressenti ${range} : ${base}.`;
+        const realMax = Math.round(day.temperature_2m_max), realMin = Math.round(day.temperature_2m_min);
+        if (Math.abs(fMax - realMax) >= 2 || Math.abs(fMin - realMin) >= 2) text += ` (Température réelle : ${realMin}° à ${realMax}°.)`;
+        const extras = [];
+        const rain = day.precipitation_probability_max;
+        if (rain >= 55) extras.push(`pluie probable (${Math.round(rain)} %)`);
+        else if (rain >= 30) extras.push(`risque de pluie (${Math.round(rain)} %)`);
+        if (day.weather_code >= 95) extras.push('orages annoncés');
+        if (day.wind_speed_10m_max >= 38 && outfit.key !== 'down') extras.push(`vent jusqu’à ${Math.round(day.wind_speed_10m_max)} km/h`);
+        if (extras.length) text += ' Aussi : ' + extras.join(', ') + '.';
+        return text;
+      }
+
+      // ---------- Alerte « prends un parapluie » ----------
+      function placeNowHour(hourly) {
+        const ms = hourly && typeof hourly.utc_offset_seconds === 'number'
+          ? Date.now() + hourly.utc_offset_seconds * 1000
+          : Date.now() - new Date().getTimezoneOffset() * 60000;
+        return new Date(ms).toISOString().slice(0, 13);
+      }
+      function findRainStart(hourly) {
+        const nowHour = placeNowHour(hourly);
+        const start = hourly.time.findIndex((t) => t.slice(0, 13) >= nowHour);
+        if (start === -1) return null;
+        const end = Math.min(hourly.time.length, start + 24);
+        for (let i = start; i < end; i++) {
+          const p = Number(hourly.precipitation_probability && hourly.precipitation_probability[i]);
+          if (Number.isFinite(p) && p >= 55) return { time: hourly.time[i], prob: Math.round(p), ongoing: i === start };
+        }
+        return null;
+      }
+      function updateUmbrellaAlert(rain, fallbackToday) {
+        let text = '';
+        if (rain) {
+          const hour = Number(rain.time.slice(11, 13));
+          const day = rain.time.slice(0, 10);
+          const when = day === currentForecastDate ? 'aujourd’hui' : (day === shiftDate(currentForecastDate, 1) ? 'demain' : niceDate(day));
+          text = rain.ongoing
+            ? `Il risque de pleuvoir en ce moment (${rain.prob} % de chances).`
+            : `Pluie probable ${when} à partir de ${hour}h (${rain.prob} % de chances).`;
+        } else if (fallbackToday && Number(fallbackToday.precipitation_probability_max) >= 55) {
+          text = `Risque de pluie aujourd’hui (${Math.round(fallbackToday.precipitation_probability_max)} % de chances).`;
+        }
+        lastUmbrella = text;
+        ext.umbrellaText.textContent = text;
+        ext.umbrella.hidden = !text;
+      }
+      async function loadHourlyExtras(place, token, useCache) {
+        try {
+          const hourly = await getHourlyForecast(place, !useCache);
+          if (token !== renderToken) return;
+          updateUmbrellaAlert(findRainStart(hourly), null);
+        } catch (_) {
+          if (token !== renderToken) return;
+          updateUmbrellaAlert(null, lastToday);
+        }
+        maybeSendMorningNotification();
+      }
+
+      // ---------- Mode hors-ligne ----------
+      function saveSnapshot(place, daily, fromGps) {
+        const old = store.get(OFFLINE_KEY, null);
+        const snap = { v: 1, savedAt: Date.now(), place, fromGps: !!fromGps, daily };
+        if (old && old.hourly && old.hourlyKey === placeKey(place)) { snap.hourly = old.hourly; snap.hourlyKey = old.hourlyKey; }
+        store.set(OFFLINE_KEY, snap);
+      }
+      function saveHourlySnapshot(key, hourly) {
+        const snap = store.get(OFFLINE_KEY, null);
+        if (!snap || !snap.place || placeKey(snap.place) !== key) return;
+        snap.hourly = hourly;
+        snap.hourlyKey = key;
+        store.set(OFFLINE_KEY, snap);
+      }
+      function trimPastDays(daily) {
+        const start = daily.time.findIndex((date) => date >= localDateString());
+        if (start === -1) return null;
+        const out = {};
+        Object.keys(daily).forEach((k) => { out[k] = Array.isArray(daily[k]) ? daily[k].slice(start) : daily[k]; });
+        return out;
+      }
+      function showOfflineBanner(savedAt, note) {
+        let when = '';
+        try { when = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(savedAt)); } catch (_) {}
+        ext.offlineBanner.textContent = `📴 Mode hors-ligne : dernière météo enregistrée${when ? ' le ' + when : ''}${note || ''}. Elle se mettra à jour dès que la connexion reviendra.`;
+        ext.offlineBanner.hidden = false;
+      }
+      function hideOfflineBanner() { ext.offlineBanner.hidden = true; ext.offlineBanner.textContent = ''; }
+      function showOfflineSnapshot(requested) {
+        const snap = store.get(OFFLINE_KEY, null);
+        if (!snap || !snap.place || !snap.daily || !Array.isArray(snap.daily.time)) return false;
+        const daily = trimPastDays(snap.daily);
+        if (!daily) return false;
+        let note = '';
+        if (requested && String(requested).trim().toLowerCase() !== String(snap.place.name || '').toLowerCase()) note = ` (impossible de charger « ${requested} » sans connexion)`;
+        render(snap.place, daily, !!snap.fromGps, { offline: true, savedAt: snap.savedAt, note });
+        if (!snap.fromGps) ui.cityInput.value = snap.place.name;
+        return true;
+      }
+      function handleLoadError(error, fallbackMessage, requested) {
+        if (error && error.isNetworkError && showOfflineSnapshot(requested)) return;
+        setMessage((error && error.message) || fallbackMessage, true);
+      }
+
+      // ---------- Notification du matin ----------
+      function notifSupported() { return typeof Notification !== 'undefined'; }
+      function updateNotifUi() {
+        if (!notifSupported()) {
+          ext.notifStatus.textContent = 'Les notifications ne sont pas disponibles sur ce navigateur.';
+          ext.notifToggle.textContent = 'Indisponible';
+          ext.notifToggle.disabled = true;
+          return;
+        }
+        const enabled = store.get(K.notif, false) === true && Notification.permission === 'granted';
+        if (enabled) {
+          ext.notifStatus.textContent = 'Activée : tu reçois la météo, la tenue et l’alerte parapluie à la première ouverture de l’appli le matin (entre 5h et 12h).';
+          ext.notifToggle.textContent = 'Désactiver';
+        } else if (Notification.permission === 'denied') {
+          ext.notifStatus.textContent = 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur, puis réessaie.';
+          ext.notifToggle.textContent = 'Activer';
+        } else {
+          ext.notifStatus.textContent = 'Reçois la météo, la tenue du jour et l’alerte parapluie chaque matin.';
+          ext.notifToggle.textContent = 'Activer';
+        }
+      }
+      async function setNotifEnabled(enable) {
+        if (!notifSupported()) { updateNotifUi(); return; }
+        if (!enable) { store.set(K.notif, false); updateNotifUi(); return; }
+        let permission = Notification.permission;
+        if (permission === 'default') {
+          try { permission = await Notification.requestPermission(); } catch (_) { permission = Notification.permission; }
+        }
+        if (permission !== 'granted') {
+          store.set(K.notif, false);
+          updateNotifUi();
+          return;
+        }
+        store.set(K.notif, true);
+        updateNotifUi();
+        maybeSendMorningNotification();
+      }
+      async function showMorningNotification(title, body) {
+        const options = { body, tag: 'meteo-tenue-matin', icon: 'assets/icone.svg', badge: 'assets/icone.svg' };
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && reg.showNotification) { await reg.showNotification(title, options); return true; }
+          }
+        } catch (_) {}
+        try { new Notification(title, options); return true; } catch (_) { return false; }
+      }
+      async function maybeSendMorningNotification() {
+        if (!lastSummary || offlineMode) return;
+        if (store.get(K.notif, false) !== true) return;
+        if (!notifSupported() || Notification.permission !== 'granted') return;
+        const hour = new Date().getHours();
+        if (hour < 5 || hour >= 12) return;
+        const today = localDateString();
+        if (store.get(K.notifLast, '') === today) return;
+        store.set(K.notifLast, today);
+        const perfume = todayPerfumeOptions[perfumeIndex];
+        const parts = [lastSummary.text];
+        if (lastUmbrella) parts.push('☂️ ' + lastUmbrella);
+        if (perfume && perfume.note !== 'HORS SAISON') parts.push('Parfum : ' + perfume.title + '.');
+        const ok = await showMorningNotification('Météo & Tenue — ' + lastSummary.city, parts.join(' '));
+        if (!ok) store.set(K.notifLast, '');
+      }
+
     
 let currentWeatherForAI = null;
 
@@ -756,18 +1253,29 @@ aiForm.addEventListener('submit', async (event) => {
 });
 
 
-      function render(place, daily, fromGps = false) {
+      function render(place, daily, fromGps = false, options = {}) {
         const days = daily.time.map((date, i) => ({
           date,
           weather_code: daily.weather_code[i],
           temperature_2m_max: daily.temperature_2m_max[i],
           temperature_2m_min: daily.temperature_2m_min[i],
+          apparent_temperature_max: daily.apparent_temperature_max?.[i] ?? daily.temperature_2m_max[i],
+          apparent_temperature_min: daily.apparent_temperature_min?.[i] ?? daily.temperature_2m_min[i],
           precipitation_probability_max: daily.precipitation_probability_max?.[i] ?? 0,
           wind_speed_10m_max: daily.wind_speed_10m_max?.[i] ?? 0
         }));
         const today = days[0];
         currentPlace = place;
         currentForecastDate = today.date;
+        currentDays = days;
+        lastFromGps = fromGps;
+        lastToday = today;
+        offlineMode = !!options.offline;
+        renderToken++;
+        const token = renderToken;
+        openHourlyDate = null;
+        ext.hourlyWhy.textContent = '';
+        updateUmbrellaAlert(null, null);
         // Si la ville change, masquer les anciennes prévisions horaires.
         const hourlyPanel = $('hourly-panel');
         const hourlyGrid = $('hourly-grid');
@@ -776,7 +1284,7 @@ aiForm.addEventListener('submit', async (event) => {
         if (hourlyGrid) hourlyGrid.innerHTML = '';
         if (hourlyMessage) { hourlyMessage.textContent = ''; hourlyMessage.className = 'state-message'; }
         const condition = weather(today.weather_code);
-        const outfit = getOutfit(today.temperature_2m_max, today.temperature_2m_min, today.wind_speed_10m_max);
+        const outfit = getOutfit(today.apparent_temperature_max, today.apparent_temperature_min, today.wind_speed_10m_max);
         const cityLabel = fromGps ? 'Ma position actuelle' : [place.name, place.admin1 && place.admin1 !== place.name ? place.admin1 : '', place.country].filter(Boolean).join(', ');
         currentWeatherForAI = {
             ville: cityLabel,
@@ -806,23 +1314,26 @@ aiForm.addEventListener('submit', async (event) => {
         ui.outfitTitle.textContent = outfit.title;
         ui.outfitDescription.textContent = dressAdvice(outfit, today.precipitation_probability_max, today.weather_code, today.wind_speed_10m_max);
         ui.outfitTag.textContent = outfit.tag;
-        todayPerfumeOptions = perfumeSuggestions(today.temperature_2m_max, today.temperature_2m_min, today.weather_code, today.precipitation_probability_max, today.wind_speed_10m_max);
+        ext.outfitWhy.textContent = outfitReason(outfit, today);
+        ext.heroFeels.textContent = `Ressenti : ${deg(today.apparent_temperature_max)} max · ${deg(today.apparent_temperature_min)} min`;
+        perfumeContext = { max: today.temperature_2m_max, min: today.temperature_2m_min, code: today.weather_code, rain: today.precipitation_probability_max, wind: today.wind_speed_10m_max };
         perfumeIndex = 0;
-        showPerfume(perfumeIndex);
+        refreshPerfume(null, 0);
 
         ui.weekGrid.innerHTML = days.map((day, i) => {
           const conditionDay = weather(day.weather_code);
-          const suggestion = getOutfit(day.temperature_2m_max, day.temperature_2m_min, day.wind_speed_10m_max);
+          const suggestion = getOutfit(day.apparent_temperature_max, day.apparent_temperature_min, day.wind_speed_10m_max);
           const rainLine = day.precipitation_probability_max >= 20 ? `☂ ${Math.round(day.precipitation_probability_max)}% de pluie` : `☂ ${Math.round(day.precipitation_probability_max)}% de pluie`;
          return `<article
   class="day-card ${i === 0 ? 'today' : ''}"
-  ${i === 0 ? 'id="today-card" role="button" tabindex="0" aria-expanded="false" title="Appuie pour voir la météo heure par heure"' : ''}
-  aria-label="${dayName(day.date, i)}, ${conditionDay[0]}, maximum ${Math.round(day.temperature_2m_max)} degrés, minimum ${Math.round(day.temperature_2m_min)} degrés. Tenue conseillée : ${suggestion.title}">
+  ${i === 0 ? 'id="today-card"' : ''} data-date="${day.date}" role="button" tabindex="0" aria-expanded="false" title="Appuie pour voir la météo heure par heure"
+  aria-label="${dayName(day.date, i)}, ${conditionDay[0]}, maximum ${Math.round(day.temperature_2m_max)} degrés, minimum ${Math.round(day.temperature_2m_min)} degrés, ressenti de ${deg(day.apparent_temperature_min)} à ${deg(day.apparent_temperature_max)}. Tenue conseillée : ${suggestion.title}">
             <div class="day-name">${dayName(day.date, i)}</div>
             <div class="day-icon" aria-hidden="true">${conditionDay[1]}</div>
             <div class="day-condition">${conditionDay[0]}</div>
             <div class="day-temperatures"><span class="day-high">${Math.round(day.temperature_2m_max)}°</span><span class="day-low">${Math.round(day.temperature_2m_min)}°</span></div>
             <div class="rain-chance">${rainLine}</div>
+            <div class="feels-line">🌡️ Ressenti ${deg(day.apparent_temperature_max)} / ${deg(day.apparent_temperature_min)}</div>
             <div class="mini-separator"></div>
             <div class="day-outfit"><span aria-hidden="true">${suggestion.icon}</span><span>${suggestion.title}</span></div>
           </article>`;
@@ -831,6 +1342,13 @@ aiForm.addEventListener('submit', async (event) => {
         ui.tip.innerHTML = `<div class="tips-icon" aria-hidden="true">${tip[0]}</div><div><h3>${tip[1]}</h3><p>${tip[2]}</p></div>`;
         const titleCity = fromGps ? 'Ma position' : place.name;
         document.title = `Météo & Tenue — ${titleCity}`;
+        lastSummary = {
+          city: cityLabel,
+          text: `${condition[0]}, ${deg(today.temperature_2m_min)} à ${deg(today.temperature_2m_max)} (ressenti ${deg(today.apparent_temperature_min)} à ${deg(today.apparent_temperature_max)}). Tenue : ${outfit.title}.`
+        };
+        if (options.offline) showOfflineBanner(options.savedAt, options.note);
+        else { hideOfflineBanner(); saveSnapshot(place, daily, fromGps); }
+        loadHourlyExtras(place, token, !!options.offline);
       }
       async function loadPlace(place, fromGps = false) {
         setLoading(true);
@@ -840,7 +1358,7 @@ aiForm.addEventListener('submit', async (event) => {
           if (!fromGps) ui.cityInput.value = place.name;
           clearMessage();
         } catch (error) {
-          setMessage(error.message || 'Une erreur est survenue. Vérifie ta connexion Internet.', true);
+          handleLoadError(error, 'Une erreur est survenue. Vérifie ta connexion Internet.');
         } finally { setLoading(false); }
       }
       ui.form.addEventListener('submit', async (event) => {
@@ -849,7 +1367,7 @@ aiForm.addEventListener('submit', async (event) => {
         if (!query) { setMessage('Entre le nom d’une ville pour afficher la météo.', true); return; }
         setLoading(true);
         try { const place = await findCity(query); const forecast = await getForecast(place); render(place, forecast, false); ui.cityInput.value = place.name; clearMessage(); }
-        catch (error) { setMessage(error.message || 'Impossible de récupérer la météo. Vérifie ta connexion.', true); }
+        catch (error) { handleLoadError(error, 'Impossible de récupérer la météo. Vérifie ta connexion.', query); }
         finally { setLoading(false); }
       });
       ui.geoButton.addEventListener('click', () => {
@@ -871,7 +1389,7 @@ aiForm.addEventListener('submit', async (event) => {
       (async () => {
         setLoading(true);
         try { const place = await findCity('Alger'); const forecast = await getForecast(place); render(place, forecast); ui.cityInput.value = place.name; clearMessage(); }
-        catch (error) { setMessage(error.message || 'Recherche une ville pour afficher la météo.', true); }
+        catch (error) { handleLoadError(error, 'Recherche une ville pour afficher la météo.'); }
         finally { setLoading(false); }
       })();
 
@@ -891,18 +1409,22 @@ aiForm.addEventListener('submit', async (event) => {
       ui.skipPerfume.addEventListener('click', () => showPerfume(perfumeIndex + 1));
 
       ui.weekGrid.addEventListener('click', async (event) => {
-        const card = event.target.closest('#today-card');
+        const card = event.target.closest('.day-card[data-date]');
         if (!card) return;
-        await toggleHourlyPanel();
+        await toggleHourlyPanel(card.dataset.date);
       });
       ui.weekGrid.addEventListener('keydown', async (event) => {
-        const card = event.target.closest('#today-card');
+        const card = event.target.closest('.day-card[data-date]');
         if (!card || (event.key !== 'Enter' && event.key !== ' ')) return;
         event.preventDefault();
-        await toggleHourlyPanel();
+        await toggleHourlyPanel(card.dataset.date);
       });
 
-      async function toggleHourlyPanel() {
+      function setExpandedCard(date) {
+        ui.weekGrid.querySelectorAll('.day-card[data-date]').forEach((card) => card.setAttribute('aria-expanded', String(card.dataset.date === date)));
+      }
+
+      async function toggleHourlyPanel(date) {
         const panel = $('hourly-panel');
         const grid = $('hourly-grid');
         const message = $('hourly-message');
@@ -910,24 +1432,37 @@ aiForm.addEventListener('submit', async (event) => {
           setMessage('Impossible d’ouvrir les prévisions horaires. Recharge la météo.', true);
           return;
         }
-        if (!panel.hidden) {
+        const targetDate = date || currentForecastDate;
+        if (!panel.hidden && openHourlyDate === targetDate) {
           panel.hidden = true;
-          const card = $('today-card');
-          if (card) card.setAttribute('aria-expanded', 'false');
+          openHourlyDate = null;
+          setExpandedCard(null);
           return;
         }
+        openHourlyDate = targetDate;
+        const dayIndex = currentDays.findIndex((d) => d.date === targetDate);
+        const day = dayIndex >= 0 ? currentDays[dayIndex] : null;
+        const isToday = targetDate === currentForecastDate;
+        const dayLabel = dayIndex === 1 ? 'demain' : (dayIndex >= 0 ? dayName(targetDate, dayIndex) : niceDate(targetDate));
+        $('hourly-heading').textContent = isToday ? "Météo d'aujourd'hui par heure" : `Météo de ${dayLabel} par heure`;
+        if (day) {
+          const dayOutfit = getOutfit(day.apparent_temperature_max, day.apparent_temperature_min, day.wind_speed_10m_max);
+          ext.hourlyWhy.textContent = `${dayOutfit.icon} ${dayOutfit.title} — ${outfitReason(dayOutfit, day)}`;
+        } else {
+          ext.hourlyWhy.textContent = '';
+        }
         panel.hidden = false;
-        const card = $('today-card');
-        if (card) card.setAttribute('aria-expanded', 'true');
+        setExpandedCard(targetDate);
         message.className = 'state-message visible';
         message.textContent = 'Chargement des prévisions horaires…';
         grid.innerHTML = '';
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         try {
           const hourly = await getHourlyForecast(currentPlace);
+          if (openHourlyDate !== targetDate) return;
           const indices = hourly.time.map((time, i) => ({ time, i }))
-            .filter(item => item.time.slice(0, 10) === currentForecastDate);
-          if (!indices.length) throw new Error('Aucune heure disponible pour aujourd’hui.');
+            .filter(item => item.time.slice(0, 10) === targetDate);
+          if (!indices.length) throw new Error(isToday ? 'Aucune heure disponible pour aujourd’hui.' : 'Aucune heure disponible pour ce jour.');
           grid.innerHTML = indices.map(({ time, i }) => {
             const condition = weather(hourly.weather_code[i]);
             const temp = Number(hourly.temperature_2m[i]);
@@ -944,8 +1479,9 @@ aiForm.addEventListener('submit', async (event) => {
               <p>💨 ${Number.isFinite(wind) ? Math.round(wind) : '—'} km/h</p>
             </article>`;
           }).join('');
-          message.textContent = 'Prévisions horaires pour aujourd’hui uniquement.';
+          message.textContent = isToday ? 'Prévisions horaires pour aujourd’hui.' : `Prévisions horaires pour ${dayLabel} ${niceDate(targetDate)}.`;
         } catch (error) {
+          if (openHourlyDate !== targetDate) return;
           message.className = 'state-message visible error';
           message.textContent = error.message || 'Impossible de charger les prévisions horaires.';
         }
@@ -973,6 +1509,62 @@ aiForm.addEventListener('submit', async (event) => {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
       }
+
+      // ---------- Initialisation des ajouts ----------
+      ext.like.addEventListener('click', () => { const title = currentPerfumeTitle(); if (title) applyTaste(title, 'like'); });
+      ext.dislike.addEventListener('click', () => { const title = currentPerfumeTitle(); if (title) applyTaste(title, 'dislike'); });
+      ext.collectionToggle.addEventListener('click', () => {
+        const open = ext.collectionPanel.hidden;
+        ext.collectionPanel.hidden = !open;
+        ext.collectionToggle.setAttribute('aria-expanded', String(open));
+        if (open) renderCollectionList();
+      });
+      ext.collectionList.addEventListener('change', (event) => {
+        const box = event.target.closest('input[data-own]');
+        if (!box) return;
+        const owned = getOwned();
+        if (box.checked) owned.add(box.dataset.own); else owned.delete(box.dataset.own);
+        store.set(K.owned, [...owned]);
+        setCollectionStatus('');
+        afterCollectionChange();
+      });
+      ext.collectionList.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if ('like' in button.dataset) applyTaste(button.dataset.like, 'like');
+        else if ('dislike' in button.dataset) applyTaste(button.dataset.dislike, 'dislike');
+        else if ('remove' in button.dataset) {
+          store.set(K.custom, getCustomPerfumes().filter((c) => c.title !== button.dataset.remove));
+          setCollectionStatus('');
+          afterCollectionChange();
+        }
+      });
+      ext.collectionForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (addCustomPerfume(ext.collectionName.value, ext.collectionTemp.value)) ext.collectionName.value = '';
+      });
+      ext.collectionResetTaste.addEventListener('click', () => {
+        store.set(K.likes, []);
+        store.set(K.dislikes, []);
+        setCollectionStatus('Tes « j’aime » et « j’aime pas » ont été réinitialisés.');
+        refreshPerfume(currentPerfumeTitle(), 0);
+        renderCollectionList();
+      });
+      ext.collectionClear.addEventListener('click', () => {
+        if (!window.confirm('Vider ta collection (parfums cochés et parfums ajoutés) ?')) return;
+        store.set(K.owned, []);
+        store.set(K.custom, []);
+        setCollectionStatus('Ta collection est vide : la liste générale est utilisée.');
+        afterCollectionChange();
+      });
+      ext.notifToggle.addEventListener('click', () => {
+        const enabled = store.get(K.notif, false) === true && notifSupported() && Notification.permission === 'granted';
+        setNotifEnabled(!enabled);
+      });
+      window.addEventListener('online', () => { if (offlineMode && currentPlace) loadPlace(currentPlace, lastFromGps); });
+      updateCollectionButton();
+      renderCollectionList();
+      updateNotifUi();
     })();
   </script>
 </body>
