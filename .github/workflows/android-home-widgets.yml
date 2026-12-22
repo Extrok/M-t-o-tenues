@@ -1,44 +1,35 @@
 name: Build Android home screen widgets
-
 on:
   workflow_dispatch:
   push:
     paths:
       - 'android-widget/**'
       - '.github/workflows/android-home-widgets.yml'
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the project
         uses: actions/checkout@v6
-
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4.0.4
         with:
           packages: platforms;android-36 build-tools;36.0.0
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.6.0'
-
       - name: Extract Android widget project
-        run: unzip -q android-widget/widget-source.zip -d android-widget
-
+        run: unzip -q android-widget/widget-source-v2.zip -d android-widget
       - name: Build the widget app
         run: gradle --no-daemon -p android-widget assembleDebug
-
       - name: Upload the installable APK
         uses: actions/upload-artifact@v6
         with:
