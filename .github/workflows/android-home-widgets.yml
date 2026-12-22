@@ -27,8 +27,8 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - name: Extract Android widget project
-        run: unzip -q android-widget/widget-source-v2.zip -d android-widget
-      - name: Build the widget app
+        run: unzip -q android-widget/widget-source-v3.zip -d android-widget
+      - name: Build the four widget types
         run: gradle --no-daemon -p android-widget assembleDebug
       - name: Upload the installable APK
         uses: actions/upload-artifact@v6
