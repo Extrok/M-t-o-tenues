@@ -1,0 +1,28 @@
+name: Build iPhone home screen widgets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios-widget-source.zip'
+      - '.github/workflows/ios-home-widgets.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+      - name: Extract iOS widget project
+        run: unzip -q ios-widget-source.zip -d ios-widget
+      - name: Build the iPhone app and widget
+        run: xcodebuild -project ios-widget/MeteoTenues.xcodeproj -scheme MeteoTenues -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO build
+      - name: Package the simulator build
+        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/MeteoTenues.app" "$RUNNER_TEMP/MeteoTenues-iOS-Simulator.zip"
+      - name: Upload the simulator build
+        uses: actions/upload-artifact@v6
+        with:
+          name: meteo-tenue-widget-ios-simulator
+          path: ${{ runner.temp }}/MeteoTenues-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 14
