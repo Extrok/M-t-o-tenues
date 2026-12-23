@@ -1,21 +1,20 @@
 # Widgets Android pour Météo & Tenue
 
-Cette extension ajoute quatre widgets indépendants à l’écran d’accueil. Leur design reprend la maquette fournie : cartes arrondies, dégradés bleus et gris, bordure claire et texte blanc.
+Les quatre widgets reprennent les quatre cartes de la maquette : panneaux arrondis, dégradés bleus et gris, bordures claires et texte blanc. Chaque modèle a son icône et son aperçu dans le sélecteur Android.
 
-- **Prévisions** : météo actuelle, six prochaines heures et températures minimales et maximales des cinq prochains jours.
-- **Horaires** : météo actuelle et prévisions heure par heure.
-- **Soleil** : heures du lever et du coucher du soleil.
-- **Conditions** : température actuelle, maxima et minima, précipitations et vent.
+- **Prévisions** : météo actuelle, six heures et cinq jours avec plages de températures.
+- **Horaires** : météo actuelle et six prochaines heures.
+- **Soleil** : coucher, lever et trajectoire du soleil.
+- **Conditions** : température, maximum et minimum, précipitations et vent.
 
-Chaque widget peut afficher une ville différente. Les données viennent d’Open-Meteo et se rafraîchissent environ toutes les 30 minutes. Le bouton d’actualisation lance une mise à jour immédiate.
+Chaque widget peut afficher une ville différente. Les données viennent d’Open-Meteo et se rafraîchissent environ toutes les 30 minutes. Le bouton ↻ déclenche une actualisation immédiate.
 
-## Installer les widgets
+## Installer ou mettre à jour
 
-1. Dans le dépôt GitHub, ouvre **Actions**, puis **Build Android home screen widgets**.
-2. Ouvre la dernière exécution réussie et télécharge l’artefact **meteo-tenue-widget-android-debug**.
-3. Retire les anciens widgets de l’écran d’accueil et désinstalle l’ancienne application avant d’installer cette nouvelle compilation. Les villes enregistrées dans les anciens widgets seront à saisir de nouveau.
-4. Décompresse l’artefact téléchargé et installe app-debug.apk. Si Android le demande, autorise l’installation depuis cette source.
-5. Sur l’écran d’accueil, fais un appui long, ouvre **Widgets**, puis choisis **Météo & Tenue**.
-6. Ajoute les quatre modèles voulus, saisis une ville pour chacun et valide.
+1. Ouvre le [workflow Android](https://github.com/Extrok/M-t-o-tenues/actions/workflows/android-home-widgets.yml) et télécharge l’artefact de la dernière compilation réussie.
+2. Décompresse l’artefact et installe app-debug.apk. Android peut demander d’autoriser l’installation depuis cette source.
+3. Si l’écran d’accueil affiche encore « Can’t load widget », retire cet ancien emplacement, puis fais un appui long sur l’écran et ouvre **Widgets**.
+4. Choisis chacun des quatre modèles, ajoute-le et règle sa ville.
+5. Si Android refuse la mise à jour de l’application, désinstalle l’ancienne version puis installe le nouvel APK. La désinstallation retire les widgets existants; il faudra les ajouter à nouveau.
 
-Android 8 ou une version plus récente et une connexion Internet sont nécessaires. Le site web n’est pas modifié par cette extension Android.
+Le fournisseur principal conserve l’identifiant utilisé par la première version afin qu’Android puisse retrouver les anciens widgets lors d’une mise à jour compatible. Android 8 ou plus récent et une connexion Internet sont nécessaires. Le site web n’est pas modifié.
